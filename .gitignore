@@ -23,7 +23,7 @@ release.keystore
 .worktrees/
 
 # Local AI tooling (machine-specific, not shared)
-/.claude/
+/.claude/worktrees/
 /.codex
 /.kotlin/
 /.mcp.json

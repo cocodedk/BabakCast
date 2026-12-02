@@ -1,0 +1,12 @@
+{
+  "skillOverrides": {
+    "android-setup": "on",
+    "fdroid-release": "on",
+    "llms-txt": "on",
+    "project-skill-trim": "off"
+  },
+  "enabledPlugins": {
+    "superpowers@anthropic-plugin-directory": true,
+    "frontend-design@claude-plugins-official": true
+  }
+}
