@@ -3,7 +3,8 @@
     "android-setup": "on",
     "fdroid-release": "on",
     "llms-txt": "on",
-    "project-skill-trim": "off"
+    "project-skill-trim": "off",
+    "blast-install": "off"
   },
   "enabledPlugins": {
     "superpowers@anthropic-plugin-directory": true,
