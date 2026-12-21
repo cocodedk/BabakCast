@@ -148,7 +148,6 @@ internal class YoutubeDlWrapper(
         // the bundled QuickJS runtime). Removing android_sdkless is a no-op on newer
         // yt-dlp builds that already dropped it, so this stays correct after updates.
         private const val YOUTUBE_EXTRACTOR_ARGS = "youtube:player_client=default,-android_sdkless"
-        private const val X_EXTRACTOR_ARGS = "twitter:api=syndication"
 
         // A muxed (audio+video) stream wins whenever one exists, so this is a no-op for every
         // download that works today. The rest is a safety net, and it is not YouTube-specific:
@@ -222,7 +221,6 @@ internal class YoutubeDlWrapper(
         private fun applyPlatformExtractorArgs(request: YoutubeDLRequest, platform: Platform) {
             when (platform) {
                 Platform.YOUTUBE -> request.addOption("--extractor-args", YOUTUBE_EXTRACTOR_ARGS)
-                Platform.X -> request.addOption("--extractor-args", X_EXTRACTOR_ARGS)
                 else -> Unit
             }
         }
