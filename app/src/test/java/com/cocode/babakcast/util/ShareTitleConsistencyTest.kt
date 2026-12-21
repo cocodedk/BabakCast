@@ -100,7 +100,7 @@ class ShareTitleConsistencyTest {
 
     @Test
     fun veryLongTitle_preservedInShareCaption() {
-        // Titles are truncated to 80 characters in sanitizeFileBaseName for filenames,
+        // Titles are truncated to 80 characters in FileBaseName.from for filenames,
         // but the full title should be preserved in VideoInfo for sharing
         val expectedTitle = "This is a very long video title that exceeds normal length limits " +
             "and should still be preserved completely in the share caption without truncation " +
