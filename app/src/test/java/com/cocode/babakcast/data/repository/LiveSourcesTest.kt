@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit
 /**
  * Live check that every download source still answers, with the app's own yt-dlp options.
  * Skipped unless LIVE_SOURCES=1; runs a desktop yt-dlp (YT_DLP, default "yt-dlp") with
- * --simulate, so nothing is downloaded. Run by .github/workflows/live-sources.yml.
+ * --simulate, so nothing is downloaded. Run locally: YouTube blocks GitHub's servers.
  */
 class LiveSourcesTest {
 
