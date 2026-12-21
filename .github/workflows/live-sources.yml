@@ -1,0 +1,37 @@
+name: Live sources
+
+# Checks every day that YouTube, X, Instagram and LinkedIn still answer the app's
+# yt-dlp options (LiveSourcesTest). A red run names the source that broke.
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - name: Setup Java 17
+        uses: actions/setup-java@dd06d9cba3e5552c54d9f8ea23572deb30010f7c # v6.0.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Get the latest yt-dlp
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/yt-dlp" https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp
+          chmod +x "$RUNNER_TEMP/yt-dlp"
+          "$RUNNER_TEMP/yt-dlp" --version
+
+      - name: Check every source
+        env:
+          LIVE_SOURCES: '1'
+        run: YT_DLP="$RUNNER_TEMP/yt-dlp" ./gradlew testGithubDebugUnitTest --no-daemon --tests '*LiveSourcesTest*'

@@ -87,6 +87,7 @@ BabakCast/
 ./gradlew lintGithubDebug --no-daemon            # Lint, github flavor
 ./gradlew lintFdroidDebug --no-daemon            # Lint, fdroid flavor
 gh workflow run release-apk.yml                  # after a PR bumps VERSION_NAME/VERSION_CODE in gradle.properties
+LIVE_SOURCES=1 YT_DLP=<path> ./gradlew testGithubDebugUnitTest --tests '*LiveSourcesTest*' --rerun  # live: every source still answers (daily in CI: live-sources.yml)
 ```
 
 Two product flavors share the `distribution` dimension: `github` (yt-dlp self-updates at
