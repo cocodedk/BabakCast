@@ -1,6 +1,6 @@
 name: Live sources
 
-# Checks every day that YouTube, X, Instagram and LinkedIn still answer the app's
+# Checks every day that X, Instagram and LinkedIn still answer the app's
 # yt-dlp options (LiveSourcesTest). A red run names the source that broke.
 on:
   schedule:
@@ -31,10 +31,14 @@ jobs:
           chmod +x "$RUNNER_TEMP/yt-dlp"
           "$RUNNER_TEMP/yt-dlp" --version
 
-      - name: Check every source
+      # YouTube answers GitHub's servers with "Sign in to confirm you're not a bot", so its
+      # checks only mean something from a home connection: run them locally (see CLAUDE.md).
+      - name: Check X, Instagram and LinkedIn
         env:
           LIVE_SOURCES: '1'
-        run: YT_DLP="$RUNNER_TEMP/yt-dlp" ./gradlew testGithubDebugUnitTest --no-daemon --tests '*LiveSourcesTest*'
+        run: >-
+          YT_DLP="$RUNNER_TEMP/yt-dlp" ./gradlew testGithubDebugUnitTest --no-daemon
+          --tests '*LiveSourcesTest.x*' --tests '*LiveSourcesTest.instagram*' --tests '*LiveSourcesTest.linkedin*'
 
       - name: Keep the report of a failed source
         if: failure()
