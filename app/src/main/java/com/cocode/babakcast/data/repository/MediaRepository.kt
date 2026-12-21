@@ -155,7 +155,7 @@ class MediaRepository @Inject constructor(
             val title = metadata?.title?.trim().orEmpty()
             val chapters = metadata?.chapters.orEmpty()
 
-            val safeTitle = sanitizeFileBaseName(title)
+            val safeTitle = FileBaseName.from(title)
             val baseName = if (safeTitle.isNotBlank()) "${safeTitle}_$mediaId" else mediaId
             val outputFile = downloadTarget(baseName, section)
 
@@ -393,15 +393,6 @@ class MediaRepository @Inject constructor(
             Log.e(tag, "Transcript extraction failed", e)
             Result.failure(e)
         }
-    }
-
-    private fun sanitizeFileBaseName(title: String): String {
-        if (title.isBlank()) return ""
-        return title
-            .replace(Regex("[\\\\/:*?\"<>|]"), " ")
-            .replace(Regex("\\s+"), " ")
-            .trim()
-            .take(80)
     }
 
 
