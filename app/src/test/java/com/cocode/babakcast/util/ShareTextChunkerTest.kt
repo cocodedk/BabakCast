@@ -74,4 +74,12 @@ class ShareTextChunkerTest {
         val rebuilt = chunks.joinToString(separator = "\n") { it.substringAfter("] ") }
         assertEquals(text.replace(Regex("\\s+"), " "), rebuilt.replace(Regex("\\s+"), " "))
     }
+
+    @Test
+    fun hardCut_neverSplitsAnEmoji() {
+        val text = "a".repeat(49) + "👇" + "b".repeat(30)
+        val bodies = ShareTextChunker.splitForShare(text, maxChunkChars = 60)
+            .map { it.substringAfter("] ") }
+        assertEquals(listOf("a".repeat(49), "👇" + "b".repeat(30)), bodies)
+    }
 }
