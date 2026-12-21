@@ -1,0 +1,1 @@
+- Fixed "Download failed: file not created" for videos whose title has an emoji around the 80th character.
