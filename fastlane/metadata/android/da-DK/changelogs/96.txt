@@ -1,0 +1,1 @@
+- Rettet "Download failed: file not created" for videoer, hvis titel har en emoji omkring det 80. tegn.
