@@ -1,0 +1,2 @@
+- Copy Text, Share Text and Download Post Media work on X posts again. X had stopped answering the app, so the app now reads X posts another way.
+- When you share audio or long text, an emoji is no longer cut in half in the file name or the text.

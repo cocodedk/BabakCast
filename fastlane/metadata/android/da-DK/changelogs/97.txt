@@ -1,0 +1,2 @@
+- Kopiér tekst, Del tekst og Hent opslagets medier virker igen på opslag fra X. X var holdt op med at svare appen, så appen læser nu opslag fra X på en anden måde.
+- Når du deler lyd eller lang tekst, bliver en emoji ikke længere skåret over i filnavnet eller teksten.
