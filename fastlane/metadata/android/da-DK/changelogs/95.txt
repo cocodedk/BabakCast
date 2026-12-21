@@ -1,0 +1,1 @@
+- Videoer fra X kan hentes igen. X var begyndt at afvise den måde, appen hentede dem på.
