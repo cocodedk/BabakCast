@@ -8,9 +8,9 @@ import com.cocode.babakcast.util.AppErrorException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.OkHttpClient
@@ -68,7 +68,7 @@ class FxTwitterClient @Inject constructor(
         private fun parseUnchecked(jsonString: String): TweetMediaResult {
             val tweet = json.parseToJsonElement(jsonString).jsonObject["tweet"]!!.jsonObject
             val text = tweet.string("text") ?: ""
-            val all = tweet["media"]?.jsonObject?.get("all")?.jsonArray
+            val all = (tweet["media"] as? JsonObject)?.get("all") as? JsonArray
                 ?: return TweetMediaResult(text, emptyList())
             return TweetMediaResult(text, all.mapNotNull { toMedia(it.jsonObject) })
         }

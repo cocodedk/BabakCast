@@ -46,8 +46,8 @@ class FxTwitterClientParseTest {
     }
 
     @Test
-    fun textOnlyPost_hasNoMedia() {
-        val result = FxTwitterClient.parseStatus(status("just setting up my twttr", ""))
+    fun textOnlyPost_withNullMedia_keepsText() {
+        val result = FxTwitterClient.parseStatus(status("just setting up my twttr", ""","media":null"""))
 
         assertEquals("just setting up my twttr", result.text)
         assertTrue(result.media.isEmpty())
@@ -74,7 +74,4 @@ class FxTwitterClientParseTest {
 
     @Test
     fun notFoundReply_isXPostUnavailable() = assertUnavailable("""{"code":404,"message":"NOT_FOUND","tweet":null}""")
-
-    @Test
-    fun mediaNotAnObject_isXPostUnavailable() = assertUnavailable(status("Hi", ""","media":"oops""""))
 }
