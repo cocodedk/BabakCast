@@ -32,11 +32,11 @@ object ShareTextChunker {
         val result = mutableListOf<String>()
         var remaining = text
         while (remaining.length > max) {
-            val window = remaining.substring(0, max)
+            val window = remaining.takeWhole(max)
             val cut = SEPARATORS
                 .firstNotNullOfOrNull { sep ->
                     window.lastIndexOf(sep).takeIf { it > max / 2 }
-                } ?: max
+                } ?: window.length
             result += remaining.substring(0, cut).trim()
             remaining = remaining.substring(cut).trim()
         }

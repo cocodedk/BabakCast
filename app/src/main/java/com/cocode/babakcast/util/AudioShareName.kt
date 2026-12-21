@@ -23,6 +23,6 @@ object AudioShareName {
     private fun sanitize(title: String): String {
         val collapsed = illegal.replace(title, " ").replace(Regex("\\s+"), " ").trim()
         val base = collapsed.ifBlank { "Audio" }
-        return if (base.length > MAX_TITLE) base.take(MAX_TITLE).trim() else base
+        return if (base.length > MAX_TITLE) base.takeWhole(MAX_TITLE).trim() else base
     }
 }
