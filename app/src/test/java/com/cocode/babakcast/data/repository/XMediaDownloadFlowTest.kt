@@ -13,7 +13,7 @@ import java.io.File
 
 /**
  * End-to-end tests for the X/Twitter all-media download flow.
- * Tests the full pipeline: syndication response → categorization → result model → MIME type.
+ * Tests the full pipeline: fxtwitter reply → categorization → result model → MIME type.
  * No Android context or network calls needed.
  */
 class XMediaDownloadFlowTest {
@@ -146,7 +146,7 @@ class XMediaDownloadFlowTest {
 
     @Test
     fun tweetText_passedThroughToResult() {
-        val syndicationResult = TweetMediaResult(
+        val statusResult = TweetMediaResult(
             text = "Full tweet text with emoji \uD83D\uDE80",
             media = listOf(
                 TweetMedia.Photo(url = "https://img.jpg?name=large", originalUrl = "https://img.jpg")
@@ -155,7 +155,7 @@ class XMediaDownloadFlowTest {
 
         val downloadResult = TweetDownloadResult(
             tweetId = "222",
-            text = syndicationResult.text,
+            text = statusResult.text,
             imageFiles = listOf(File("img.jpg"))
         )
 
@@ -234,7 +234,7 @@ class XMediaDownloadFlowTest {
 
     @Test
     fun emptyText_tweet_captionIsBlank() {
-        val syndicationResult = TweetMediaResult(
+        val statusResult = TweetMediaResult(
             text = "",
             media = listOf(
                 TweetMedia.Photo(url = "https://img.jpg?name=large", originalUrl = "https://img.jpg")
@@ -243,7 +243,7 @@ class XMediaDownloadFlowTest {
 
         val result = TweetDownloadResult(
             tweetId = "777",
-            text = syndicationResult.text,
+            text = statusResult.text,
             imageFiles = listOf(File("img.jpg"))
         )
 

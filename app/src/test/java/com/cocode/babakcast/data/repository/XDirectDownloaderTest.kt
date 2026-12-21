@@ -201,19 +201,18 @@ class XDirectDownloaderTest {
     fun twoPhotoTweet_parseCategorizeThenDownload_allFilesHasTwoImages() {
         // This test mirrors the full happy path of MediaRepository.downloadAllXMedia
         // for a tweet with exactly 2 photos (e.g. tweet 2037106757810393340).
-        val syndicationJson = """
+        val statusJson = """
         {
-            "text": "Bahonar street, Isfahan",
-            "mediaDetails": [
-                {
-                    "type": "photo",
-                    "media_url_https": "${server.url("/media/HEVBvNbXAAAXz99.jpg")}"
-                },
-                {
-                    "type": "photo",
-                    "media_url_https": "${server.url("/media/HEVBvyNboAAc3Hk.jpg")}"
+            "code": 200,
+            "tweet": {
+                "text": "Bahonar street, Isfahan",
+                "media": {
+                    "all": [
+                        {"type": "photo", "url": "${server.url("/media/HEVBvNbXAAAXz99.jpg")}"},
+                        {"type": "photo", "url": "${server.url("/media/HEVBvyNboAAc3Hk.jpg")}"}
+                    ]
                 }
-            ]
+            }
         }
         """.trimIndent()
 
@@ -223,8 +222,8 @@ class XDirectDownloaderTest {
         server.enqueue(MockResponse().setBody(Buffer().write(img1)).setResponseCode(200))
         server.enqueue(MockResponse().setBody(Buffer().write(img2)).setResponseCode(200))
 
-        // Step 1: parse syndication JSON
-        val mediaResult = com.cocode.babakcast.data.remote.XSyndicationClient.parseMediaDetails(syndicationJson)
+        // Step 1: parse the fxtwitter reply
+        val mediaResult = com.cocode.babakcast.data.remote.FxTwitterClient.parseStatus(statusJson)
         org.junit.Assert.assertEquals(2, mediaResult.media.size)
 
         // Step 2: categorize — must be 2 photos, 0 videos
