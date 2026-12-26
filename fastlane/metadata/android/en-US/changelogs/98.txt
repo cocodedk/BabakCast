@@ -1,0 +1,5 @@
+- New: Test connection, under Settings > AI Providers, checks your API key and model before you save.
+- Requests to Anthropic and Google Gemini are fixed. Test connection shows whether they work with your key.
+- Azure OpenAI is removed. If you chose it, please set up another provider in Settings.
+- The download is smaller: about 119 MB instead of 196 MB.
+- New versions no longer install on Chromebooks and tablets with an Intel or AMD processor.

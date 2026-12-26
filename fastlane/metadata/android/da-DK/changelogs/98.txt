@@ -1,0 +1,5 @@
+- Nyt: Test forbindelsen under Indstillinger > AI-udbydere tjekker din API-nøgle og model, før du gemmer.
+- Forespørgsler til Anthropic og Google Gemini er rettet. Test forbindelsen viser, om de virker med din nøgle.
+- Azure OpenAI er fjernet. Har du valgt den, så vælg en anden udbyder i Indstillinger.
+- Appen fylder mindre at hente: cirka 119 MB i stedet for 196 MB.
+- Nye versioner kan ikke længere installeres på Chromebooks og tablets med Intel- eller AMD-processor.
