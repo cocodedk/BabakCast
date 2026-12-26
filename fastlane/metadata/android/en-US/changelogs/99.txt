@@ -1,0 +1,1 @@
+- New hint under Download Post Media: how to send several photos in WhatsApp with one caption. Tap the WhatsApp icon, choose a chat, then tap Send. If you open the photo preview first, WhatsApp repeats the caption under every photo.
