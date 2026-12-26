@@ -18,6 +18,7 @@ An Android app that downloads videos from YouTube, X (Twitter), Instagram and Li
 ### Requirements
 
 - Android 7.0 (API 24) or higher.
+- A phone or tablet with an ARM processor, which nearly all Android phones have; on a device with an Intel or AMD processor, such as some Chromebooks and a few tablets, the app may not install or work.
 - For summaries and translations: an API key from an AI provider: OpenAI, OpenRouter, Anthropic or Google Gemini.
 
 ---
@@ -77,12 +78,12 @@ An Android app that downloads videos from YouTube, X (Twitter), Instagram and Li
 
 ## AI providers
 
-| Provider | Config in app | Status in this version |
+| Provider | Config in app | Status |
 |----------|---------------|------------------------|
 | OpenAI | API key + model (e.g. gpt-4o-mini) | Works |
 | OpenRouter | API key + model (e.g. openai/gpt-4o) | Works |
-| Anthropic | API key + model | New: check it with *Test connection* |
-| Google Gemini | API key + model | New: check it with *Test connection* |
+| Anthropic | API key + model | Check it with *Test connection* |
+| Google Gemini | API key + model | Check it with *Test connection* |
 
 You can pick from suggested models or type a model name of your own.
 
