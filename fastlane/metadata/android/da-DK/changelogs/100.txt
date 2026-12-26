@@ -1,0 +1,1 @@
+- Når der er kommet en nyere version, fortæller en linje øverst på fanen Hjem dig det nu. Vis åbner siden med appen, og krydset skjuler linjen indtil næste version. Intet hentes eller installeres af sig selv. I versionen fra F-Droid er det F-Droid-appen, der siger til.

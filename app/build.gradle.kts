@@ -83,6 +83,8 @@ android {
         create("github") {
             dimension = "distribution"
             buildConfigField("boolean", "YTDLP_SELF_UPDATE", "true")
+            // Asks GitHub once a day whether a newer BabakCast is out (see AppUpdateRepository).
+            buildConfigField("boolean", "APP_UPDATE_CHECK", "true")
         }
         // This flavor never updates yt-dlp on its own and sends no request at start. It ships
         // the yt-dlp bundled with youtubedl-android (2025.11.12 in 0.18.1, which YouTube no
@@ -95,6 +97,8 @@ android {
         create("fdroid") {
             dimension = "distribution"
             buildConfigField("boolean", "YTDLP_SELF_UPDATE", "false")
+            // F-Droid tells its users about new versions itself.
+            buildConfigField("boolean", "APP_UPDATE_CHECK", "false")
         }
     }
 

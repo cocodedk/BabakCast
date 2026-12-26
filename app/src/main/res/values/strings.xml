@@ -262,4 +262,7 @@
     <string name="provider_test_usage_limit">Your provider\'s usage limit has been reached.</string>
     <string name="provider_test_refused">The provider refused the request (code %1$d). Check the model.</string>
     <string name="provider_test_unreachable">Can\'t reach the provider. Check your internet connection.</string>
+    <string name="app_update_available">Version %1$s is available</string>
+    <string name="app_update_view">View</string>
+    <string name="app_update_hide">Hide this notice</string>
 </resources>

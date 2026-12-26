@@ -262,4 +262,7 @@
     <string name="provider_test_usage_limit">Din AI-udbyders forbrugsgrænse er nået.</string>
     <string name="provider_test_refused">Udbyderen afviste anmodningen (kode %1$d). Tjek modellen.</string>
     <string name="provider_test_unreachable">Udbyderen kan ikke nås. Tjek din internetforbindelse.</string>
+    <string name="app_update_available">Version %1$s er tilgængelig</string>
+    <string name="app_update_view">Vis</string>
+    <string name="app_update_hide">Skjul denne besked</string>
 </resources>

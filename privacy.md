@@ -2,7 +2,7 @@
 
 **App:** BabakCast (`com.cocode.babakcast`)
 **Developer:** CoCode.dk — Babak Bandpey
-**Last updated:** 28 November 2026
+**Last updated:** 26 December 2026
 
 > The canonical, always-current version of this policy is published at
 > **https://cast.cocode.dk/privacy/**
@@ -49,9 +49,9 @@ You supply your own API key for each AI provider you enable. Keys are stored **o
 
 ## 4. Updates
 
-BabakCast does not check for updates to itself. The **See the latest version** button on the About screen only opens a web page in your browser when you tap it (see section 9).
+The version you download from GitHub tells you when a newer BabakCast is out. When the app starts, it asks GitHub for the number of the latest version. After a successful check it does not ask again until the next day. The request carries no links, no content and no personal data beyond the standard connection information (such as your IP address) that any web request includes. If there is a newer version, the Home tab shows one line about it, and you can hide that line. BabakCast never downloads or installs its own update: **View** on that line and the **See the latest version** button on the About screen only open a web page in your browser when you tap them (see section 9). The F-Droid version does not make this check.
 
-The version you download from GitHub does keep its media downloader up to date. That downloader is yt-dlp, the open-source tool that fetches the videos. When the app starts, it asks GitHub whether there is a newer yt-dlp and may download it. After a successful check it does not ask again until the next day. The request carries no links, no content and no personal data beyond the standard connection information (such as your IP address) that any web request includes. The F-Droid version never does this on its own. It changes its downloader only when you tap **Update yt-dlp** in Settings. Then it downloads a new copy of yt-dlp from GitHub, the newest test build (called "nightly"), together with the checksum GitHub publishes for it. It runs the copy on your phone only if the two match. F-Droid has not checked that copy, so tapping the button means you skip F-Droid's checks. The request to GitHub carries the same standard connection information and nothing else. When the app itself is updated, BabakCast keeps the copy you installed if it is newer than the one inside the app, and puts the one inside the app back if that one is newer. GitHub's handling is covered by the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+The version you download from GitHub also keeps its media downloader up to date. That downloader is yt-dlp, the open-source tool that fetches the videos. When the app starts, it asks GitHub whether there is a newer yt-dlp and may download it. After a successful check it does not ask again until the next day. The request carries no links, no content and no personal data beyond the standard connection information (such as your IP address) that any web request includes. The F-Droid version never does this on its own. It changes its downloader only when you tap **Update yt-dlp** in Settings. Then it downloads a new copy of yt-dlp from GitHub, the newest test build (called "nightly"), together with the checksum GitHub publishes for it. It runs the copy on your phone only if the two match. F-Droid has not checked that copy, so tapping the button means you skip F-Droid's checks. The request to GitHub carries the same standard connection information and nothing else. When the app itself is updated, BabakCast keeps the copy you installed if it is newer than the one inside the app, and puts the one inside the app back if that one is newer. GitHub's handling is covered by the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## 5. Data stored on your device
 

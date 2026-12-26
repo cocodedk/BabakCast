@@ -1,0 +1,1 @@
+- When a newer version is out, one line at the top of the Home tab now tells you. View opens the download page, and the cross hides the line until the next version. Nothing is downloaded or installed by itself. In the version from F-Droid, the F-Droid app tells you instead.

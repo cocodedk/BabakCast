@@ -4,13 +4,17 @@ enum class AboutLink { Update, Website, Privacy, Source, Issues, MadeBy }
 
 /**
  * True once `apps.yml` in cocode-apps lists BabakCast as live on F-Droid. Until then the update
- * button opens the latest GitHub release. The app never checks for updates over the network: the
- * button only opens a page in the browser.
+ * button opens the latest GitHub release. The button
+ * only opens a page in the browser.
  */
 const val FDROID_LIVE = false
 
 private const val APPLICATION_ID = "com.cocode.babakcast"
 private const val REPO = "https://github.com/cocodedk/BabakCast"
+
+/** Where the github flavor gets a newer version, once the Home screen says there is one. */
+const val LATEST_RELEASE_PAGE = "$REPO/releases/latest"
+
 private const val SITE = "https://cast.cocode.dk"
 
 /**
@@ -34,7 +38,7 @@ private fun sitePage(language: String, path: String): String = when {
  */
 fun aboutUrl(link: AboutLink, language: String, fdroidLive: Boolean = FDROID_LIVE): String = when (link) {
     AboutLink.Update ->
-        if (fdroidLive) "https://f-droid.org/packages/$APPLICATION_ID/" else "$REPO/releases/latest"
+        if (fdroidLive) "https://f-droid.org/packages/$APPLICATION_ID/" else LATEST_RELEASE_PAGE
     AboutLink.Website -> sitePage(language, "")
     AboutLink.Privacy -> sitePage(language, "privacy/")
     AboutLink.Source -> REPO

@@ -65,7 +65,7 @@ object YoutubeDLReady {
     private const val UPDATE_PREFS = "ytdlp_update"
     private const val KEY_LAST_UPDATE_DAY = "last_update_day"
     private const val KEY_LAST_INIT_VERSION_CODE = "last_init_version_code"
-    private const val MILLIS_PER_DAY = 86_400_000L
+    internal const val MILLIS_PER_DAY = 86_400_000L
 
     sealed class YoutubeDLInitStatus {
         object Loading : YoutubeDLInitStatus()
