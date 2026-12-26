@@ -94,7 +94,8 @@ Two product flavors share the `distribution` dimension: `github` (yt-dlp self-up
 runtime, today's behaviour) and `fdroid` (no automatic update; the user
 taps "Update yt-dlp" in Settings, see `data/repository/YtDlpUpdater.kt`. F-Droid's policy asks for
 opt-in consent that says its checks are skipped, so the text beside the button says so, and the
-recipe declares NonFreeNet). The update has its own installer (`YtDlpInstaller.kt`, `YtDlpTransport.kt`): HTTPS
+recipe declares NonFreeNet). Only `github` asks GitHub once a day whether a newer BabakCast is out
+(`AppUpdateRepository.kt`, `APP_UPDATE_CHECK`) and shows one line on Home; it never downloads it. The update has its own installer (`YtDlpInstaller.kt`, `YtDlpTransport.kt`): HTTPS
 addresses on GitHub only, checked on every redirect; the file must match the release's SHA2-256SUMS; every request has
 a deadline and a size cap;
 an update and a yt-dlp run never wait for each other, the second is refused. An app update keeps a

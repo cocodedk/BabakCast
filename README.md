@@ -43,6 +43,7 @@ An Android app that downloads videos from YouTube, X (Twitter), Instagram and Li
 - **Transcript summary**: for a YouTube video, BabakCast gets the captions and asks your AI model for a bullet-point summary. Choose Short, Medium or Long on the Home screen.
 - **Bring your own AI**: add your own API key and model under **Settings > AI Providers**: OpenAI, OpenRouter, Anthropic or Google Gemini. *Test connection* checks the key and model before you save.
 - **No developer backend**: downloading, splitting and cutting run on your phone. Summaries and translations send text to the AI provider you set up. There are no accounts, no analytics and no tracking.
+- **Notice of new versions**: the version from GitHub checks once a day and shows one line on the Home tab when a newer version is out. *View* opens the download page. The app never downloads or installs an update by itself.
 - **Encrypted API keys**: stored on your phone with Android's EncryptedSharedPreferences.
 - **Optional Persian translation**: turn on *Translate to Persian* on the Home screen and BabakCast adds an AI-generated Persian translation below the original in the text you copy or share: tweet text, summaries, and the text that goes with videos, audio and X media. A copied summary and shares from the Downloads tab are not translated. Slow providers get up to 3 minutes. While it runs, *Use original text* skips the translation and shares the original, but if the provider has not answered yet, sharing can wait until that request ends.
 

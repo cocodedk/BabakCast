@@ -32,7 +32,7 @@ import com.cocode.babakcast.util.openUrlOrToast
 /**
  * The About page: name and version with the update button, what the app does, the privacy
  * promises, links, credits, who made it. Every section title is a TalkBack heading. Links open in
- * the browser; the app never checks for updates over the network.
+ * the browser.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

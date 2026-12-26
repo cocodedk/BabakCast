@@ -252,6 +252,8 @@ fun MainScreen(
                     .padding(horizontal = 20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
+                AppUpdateNotice()
+
                 Spacer(modifier = Modifier.height(32.dp))
 
                 UrlInputSection(
