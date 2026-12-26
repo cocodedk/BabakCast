@@ -7,7 +7,6 @@ data class SettingsUiState(
     val providers: List<ProviderState> = emptyList(),
     val selectedProvider: Provider? = null,
     val editingApiKey: String = "",
-    val editingApiUrl: String = "",
     val editingModel: String = "",
     val showModelDropdown: Boolean = false,
     val showProviderDialog: Boolean = false,

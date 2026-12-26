@@ -103,7 +103,6 @@ class SettingsViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(
             selectedProvider = provider,
             editingApiKey = currentApiKey,
-            editingApiUrl = provider.api_base_url,
             editingModel = selectedModel,
             showModelDropdown = false,
             showProviderDialog = true,
@@ -147,7 +146,6 @@ class SettingsViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(
             selectedProvider = null,
             editingApiKey = "",
-            editingApiUrl = "",
             editingModel = "",
             showModelDropdown = false,
             showProviderDialog = false
@@ -156,10 +154,6 @@ class SettingsViewModel @Inject constructor(
 
     fun updateEditingApiKey(apiKey: String) {
         _uiState.value = _uiState.value.copy(editingApiKey = apiKey)
-    }
-
-    fun updateEditingApiUrl(apiUrl: String) {
-        _uiState.value = _uiState.value.copy(editingApiUrl = apiUrl)
     }
 
     fun updateEditingModel(model: String) {
@@ -172,8 +166,8 @@ class SettingsViewModel @Inject constructor(
 
     fun saveProviderConfig() {
         val provider = _uiState.value.selectedProvider ?: return
-        val apiKey = _uiState.value.editingApiKey
-        val model = _uiState.value.editingModel
+        val apiKey = _uiState.value.editingApiKey.trim()
+        val model = _uiState.value.editingModel.trim()
 
         viewModelScope.launch {
             // Save API key
@@ -191,10 +185,10 @@ class SettingsViewModel @Inject constructor(
                 }
             }
 
-            // Save selected model
-            if (model.isNotBlank() && model != provider.model) {
-                providerRepository.saveSelectedModel(provider.id, model)
-            }
+            // A blank field or the default clears an older choice, as the test button assumes.
+            val modelOverride = ProviderSaveRules.override(model, provider.model)
+            if (modelOverride != null) providerRepository.saveSelectedModel(provider.id, modelOverride)
+            else providerRepository.deleteSelectedModel(provider.id)
 
             refreshProviderStates()
             dismissProviderDialog()

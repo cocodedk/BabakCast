@@ -37,6 +37,16 @@ class ProviderResolverTest {
     }
 
     @Test
+    fun skipsADefaultTheAppNoLongerLists() {
+        val picked = ProviderResolver.pickProviderId(
+            defaultProviderId = "azure-openai",
+            hasApiKey = { true },
+            allProviderIds = listOf("openrouter")
+        )
+        assertEquals("openrouter", picked)
+    }
+
+    @Test
     fun returnsNullWhenNoProviderHasAnApiKey() {
         val picked = ProviderResolver.pickProviderId(
             defaultProviderId = "openai",

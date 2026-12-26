@@ -8,6 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -28,7 +29,8 @@ import com.cocode.babakcast.R
 fun SettingsScreen(
     onNavigateBack: () -> Unit,
     onNavigateToAbout: () -> Unit,
-    viewModel: SettingsViewModel = hiltViewModel()
+    viewModel: SettingsViewModel = hiltViewModel(),
+    testViewModel: ProviderTestViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -126,24 +128,28 @@ fun SettingsScreen(
     // Provider Configuration Dialog
     if (uiState.showProviderDialog && uiState.selectedProvider != null) {
         val selectedProvider = uiState.selectedProvider!!
+        val testState by testViewModel.state.collectAsState()
+        val testInputs = ProviderTestInputs(
+            selectedProvider.id, uiState.editingApiKey, uiState.editingModel
+        )
+        // A result belongs to this dialog; closing it cancels the test and forgets the result.
+        DisposableEffect(selectedProvider.id) { onDispose { testViewModel.reset() } }
         ProviderConfigDialog(
             provider = selectedProvider,
             modelsToShow = viewModel.getModelsForProvider(selectedProvider),
             modelsLoading = uiState.modelsLoading,
             modelsError = uiState.modelsError,
             apiKey = uiState.editingApiKey,
-            apiUrl = uiState.editingApiUrl,
             selectedModel = uiState.editingModel,
             showModelDropdown = uiState.showModelDropdown,
             onApiKeyChange = viewModel::updateEditingApiKey,
-            onApiUrlChange = viewModel::updateEditingApiUrl,
             onModelChange = viewModel::updateEditingModel,
             onModelDropdownVisibleChange = viewModel::setModelDropdownVisible,
             onSave = viewModel::saveProviderConfig,
             onDelete = { viewModel.deleteProviderApiKey(selectedProvider.id) },
             onDismiss = viewModel::dismissProviderDialog,
-            showUrlField = selectedProvider.id == "azure-openai",
-            hasExistingKey = uiState.editingApiKey.isNotBlank()
+            hasExistingKey = uiState.editingApiKey.isNotBlank(),
+            testRow = { ProviderTestRow(testState, testInputs) { testViewModel.test(selectedProvider, testInputs) } }
         )
     }
 }
@@ -156,18 +162,16 @@ private fun ProviderConfigDialog(
     modelsLoading: Boolean,
     modelsError: String?,
     apiKey: String,
-    apiUrl: String,
     selectedModel: String,
     showModelDropdown: Boolean,
     onApiKeyChange: (String) -> Unit,
-    onApiUrlChange: (String) -> Unit,
     onModelChange: (String) -> Unit,
     onModelDropdownVisibleChange: (Boolean) -> Unit,
     onSave: () -> Unit,
     onDelete: () -> Unit,
     onDismiss: () -> Unit,
-    showUrlField: Boolean,
-    hasExistingKey: Boolean
+    hasExistingKey: Boolean,
+    testRow: @Composable () -> Unit
 ) {
     Dialog(
         onDismissRequest = onDismiss,
@@ -246,45 +250,7 @@ private fun ProviderConfigDialog(
                     )
                 }
 
-                if (showUrlField) {
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.settings_api_endpoint),
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Medium
-                            ),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        OutlinedTextField(
-                            value = apiUrl,
-                            onValueChange = onApiUrlChange,
-                            placeholder = { 
-                                Text(
-                                    "https://YOUR_RESOURCE.openai.azure.com/...",
-                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp)
-                                ) 
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                            singleLine = false,
-                            maxLines = 2,
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = BabakCastColors.PrimaryAccent,
-                                unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-                                cursorColor = BabakCastColors.PrimaryAccent
-                            ),
-                            textStyle = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                            shape = MaterialTheme.shapes.small
-                        )
-                        Text(
-                            text = stringResource(R.string.settings_azure_hint),
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
-                        )
-                    }
-                }
+                testRow()
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
