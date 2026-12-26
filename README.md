@@ -33,7 +33,7 @@ An Android app that downloads videos from YouTube, X (Twitter), Instagram and Li
 
 - **YouTube video download**: paste a link and get a video file to share. Tap *Download Video* for one file, or *Download and split video* to divide a larger video into parts of the size you choose (16 MB by default, a common messaging limit).
 - **X (Twitter) video download**: paste an X.com or Twitter.com post link to download videos from public posts.
-- **X (Twitter) post media download**: tap *Download Post Media* to save a post's photos, videos and GIFs and share them together. A post can have up to 4 photos, and animated GIFs work too. A post that has both photos and videos saves the photos only.
+- **X (Twitter) post media download**: tap *Download Post Media* to save a post's photos, videos and GIFs and share them together. Animated GIFs work too. A post that has both photos and videos saves the photos only.
 - **X (Twitter) tweet text copy and share**: paste an X or Twitter link, then tap *Copy Text* to copy the tweet text to the clipboard, or *Share Text* to open the Android share sheet. No media download is needed.
 - **Instagram video download**: paste an Instagram post, reel or IGTV link to download videos.
 - **LinkedIn video download**: paste a LinkedIn post or feed update link to download videos from public posts.
@@ -67,6 +67,7 @@ An Android app that downloads videos from YouTube, X (Twitter), Instagram and Li
 
 1. **Download a video**: paste a YouTube, X (Twitter), Instagram or LinkedIn link and tap *Download Video*. BabakCast saves one video file and opens the share sheet. To divide a larger video into parts, tap *Download and split video* instead.
 2. **Download a post's media (X/Twitter)**: paste an X or Twitter link and tap *Download Post Media*. BabakCast saves the post's photos, videos and GIFs and opens the share sheet with them. A post with both photos and videos saves the photos only.
+   - **Several photos in WhatsApp with one caption**: in the share sheet, tap the WhatsApp icon, choose a chat, then tap *Send*. The photos arrive as one album with the post's text below it once. If you open the photo preview before sending, WhatsApp repeats the text under every photo.
 3. **Copy or share tweet text**: paste an X or Twitter link, then tap *Copy Text* to copy the tweet text to your clipboard (a message confirms it), or *Share Text* to open the Android share sheet.
 4. **Download audio**: paste a YouTube, X or Instagram link. Tap *Download Audio* for a single MP3, or *Download and split audio* to split it at your chosen size (16 MB by default). Each part is tagged "Part n of N" and the share caption notes the count, so recipients can tell the order. Sharing is in two steps: BabakCast first shares the title, then you come back to BabakCast to share the MP3 file or the numbered parts.
 5. **Summarize a transcript**: first open **Settings**, tap a provider under **AI Providers**, enter its API key, select a model, tap *Test connection* to check that it works, and tap *Save and use this provider*. Then paste a YouTube link and tap *Summarize Transcript*. Your API key is sent only to the provider you choose. Summaries work for YouTube videos only.

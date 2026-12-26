@@ -176,6 +176,11 @@ internal fun ActionButtonsSection(
                         )
                     )
                 }
+                Text(
+                    stringResource(R.string.download_all_media_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = BabakCastColors.PrimaryAccent.copy(alpha = 0.7f)
+                )
 
                 Row(
                     modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
