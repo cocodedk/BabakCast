@@ -98,8 +98,8 @@ recipe declares NonFreeNet). The update has its own installer (`YtDlpInstaller.k
 addresses on GitHub only, checked on every redirect; the file must match the release's SHA2-256SUMS; every request has
 a deadline and a size cap;
 an update and a yt-dlp run never wait for each other, the second is refused. An app update keeps a
-newer installed yt-dlp (`YtDlpVersion.kt`). `abiFilters` keep arm64-v8a, armeabi-v7a and x86_64: ffmpeg-kit has
-no 32-bit x86 build. Adding the dimension replaced the old bare
+newer installed yt-dlp (`YtDlpVersion.kt`). Releases carry arm64-v8a and armeabi-v7a only, to stay small; debug
+builds add x86_64 for emulators. ffmpeg-kit has no 32-bit x86 build. Adding the dimension replaced the old bare
 `testDebugUnitTest`/`lintDebug` tasks with per-flavor ones; `assembleDebug` and
 `assembleRelease` still exist as aggregates over both flavors.
 

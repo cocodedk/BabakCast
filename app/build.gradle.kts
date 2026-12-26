@@ -62,9 +62,10 @@ android {
 
         // ffmpeg-kit-audio ships no 32-bit x86 build, so an x86 APK would crash with an
         // UnsatisfiedLinkError the first time it splits or tags a file. 32-bit x86 phones
-        // are gone; 64-bit x86 (emulators, Chromebooks) keeps working.
+        // are gone. 64-bit x86 is in debug builds only, for emulators: it would add about
+        // 63 MB to every release download.
         ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
         }
     }
 
@@ -111,6 +112,7 @@ android {
     buildTypes {
         debug {
             enableUnitTestCoverage = true
+            ndk { abiFilters += "x86_64" }
             if (hasSigningConfig) {
                 signingConfig = signingConfigs.getByName("release")
             }
@@ -159,7 +161,7 @@ android {
         jniLibs {
             // youtubedl-android needs native libs extracted to filesystem (not compressed in APK)
             useLegacyPackaging = true
-            // The prebuilt .so files (Python, ffmpeg, aria2c) come from youtubedl-android
+            // The prebuilt .so files (Python, ffmpeg) come from youtubedl-android
             // and ffmpeg-kit. AGP strips them with whatever NDK it finds, so a rebuild
             // without that exact NDK produces different bytes -- F-Droid's builder has
             // none unless its recipe pins one. Keeping the symbols leaves the libraries
@@ -267,7 +269,6 @@ dependencies {
     // YouTube Download
     implementation(libs.youtubedl.android)
     implementation(libs.youtubedl.android.ffmpeg)
-    implementation(libs.youtubedl.android.aria2c)
     
     // Video Processing
     implementation(libs.ffmpeg.kit)

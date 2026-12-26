@@ -18,15 +18,16 @@ class PackagingGuardTest {
     /**
      * ffmpeg-kit-audio ships no 32-bit x86 libraries. An APK carrying x86 would crash with an
      * UnsatisfiedLinkError, which `catch (e: Exception)` does not catch, the first time it
-     * split or tagged a file on such a device.
+     * split or tagged a file on such a device. x86_64 is for emulators, so only debug adds it.
      */
     @Test
-    fun abiFilters_keepOnlyTheAbisFfmpegKitShips() {
+    fun abiFilters_releaseIsArmOnly_debugAddsX8664() {
         val script = appFile("build.gradle.kts").readText()
-        val line = script.lines().single { it.contains("abiFilters") }
-        val abis = Regex("\"([^\"]+)\"").findAll(line).map { it.groupValues[1] }.toList()
-        assertEquals(listOf("arm64-v8a", "armeabi-v7a", "x86_64"), abis)
-        assertFalse(abis.contains("x86"))
+        fun abis(block: String) = block.lines().filter { it.contains("abiFilters") }
+            .flatMap { line -> Regex("\"([^\"]+)\"").findAll(line).map { it.groupValues[1] } }
+        val debug = script.substringAfter("        debug {").substringBefore("        release {")
+        assertEquals(listOf("x86_64"), abis(debug))
+        assertEquals(listOf("arm64-v8a", "armeabi-v7a"), abis(script.replace(debug, "")))
     }
 
     /**
