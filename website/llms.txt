@@ -1,0 +1,31 @@
+# BabakCast
+
+> BabakCast is an Android app that downloads videos from YouTube, X (Twitter), Instagram and LinkedIn, copies and shares tweet text, and summarizes YouTube transcripts with your own AI provider. It has no accounts, no analytics, no ads and no tracking.
+
+The app saves videos, X post photos and GIFs, and MP3 audio (from YouTube, X or Instagram). It can cut out just one time range and split files into numbered parts for sharing. It can also add an AI-generated Persian translation to the text you copy or share.
+
+Summaries and translations need your own API key from OpenAI, OpenRouter, Anthropic or Google Gemini. The developer runs no server and receives no data about you. Links go to the source platform for a download, and text goes to the AI provider you choose.
+
+To install, download the APK from GitHub or add the app to Obtainium; F-Droid is coming. It needs Android 7.0 or higher and is built for ARM processors, which nearly all Android phones have. On devices with an Intel or AMD processor (some Chromebooks, a few tablets) it may not install or work. The license is Apache-2.0.
+
+## App
+
+- [Website](https://cast.cocode.dk/): what the app does and how to install it
+- [Website in Danish](https://cast.cocode.dk/da/): the same in Danish
+- [Website in Persian](https://cast.cocode.dk/fa/): the same in Persian
+- [Download the APK](https://github.com/cocodedk/BabakCast/releases/latest/download/BabakCast.apk): the latest release
+- [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/cocodedk/BabakCast): keeps the app up to date
+- [Privacy policy](https://cast.cocode.dk/privacy/): what leaves your phone and what stays on it
+
+## Source
+
+- [GitHub repository](https://github.com/cocodedk/BabakCast): source code
+- [README](https://github.com/cocodedk/BabakCast/blob/main/README.md): features, usage and building from source
+- [License](https://github.com/cocodedk/BabakCast/blob/main/LICENSE): Apache-2.0
+
+## Optional
+
+- [Privacy policy in Danish](https://cast.cocode.dk/da/privacy/): the policy in Danish
+- [Contributing](https://github.com/cocodedk/BabakCast/blob/main/CONTRIBUTING.md): local setup and pull requests
+- [Security](https://github.com/cocodedk/BabakCast/blob/main/SECURITY.md): how to report a security problem
+- [Cocode](https://cocode.dk/): the maker of the app
