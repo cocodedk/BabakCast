@@ -88,6 +88,7 @@
     <string name="download_video">Download Video</string>
     <string name="download_split_video">Download and split video (%1$d MB)</string>
     <string name="download_all_media">Download Post Media</string>
+    <string name="download_all_media_hint">For one caption in WhatsApp: tap the WhatsApp icon, choose a chat, then tap Send. If you open the photo preview first, the caption repeats under every photo.</string>
     <string name="copy_text">Copy Text</string>
     <string name="share_text">Share Text →</string>
     <string name="summary_length_label">SUMMARY LENGTH</string>

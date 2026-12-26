@@ -88,6 +88,7 @@
     <string name="download_video">Hent video</string>
     <string name="download_split_video">Hent og opdel video (%1$d MB)</string>
     <string name="download_all_media">Hent opslagets medier</string>
+    <string name="download_all_media_hint">Sådan får du kun én billedtekst i WhatsApp: Tryk på WhatsApp-ikonet, vælg en chat, og tryk på Send. Åbner du billedvisningen først, gentages teksten under hvert billede.</string>
     <string name="copy_text">Kopiér tekst</string>
     <string name="share_text">Del tekst →</string>
     <string name="summary_length_label">RESUMÉETS LÆNGDE</string>
