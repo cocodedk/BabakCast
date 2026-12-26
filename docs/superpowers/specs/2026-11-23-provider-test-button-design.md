@@ -2,6 +2,8 @@
 
 Date: 2026-11-23. Approved by the owner in conversation ("yes, fix").
 
+> **Changed 2026-12-26:** Azure OpenAI and its endpoint field were removed (#146); the Azure parts below are history.
+
 ## Intent
 
 The owner wants a button under Settings that sends a short query to the AI provider they set up,

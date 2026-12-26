@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **Changed 2026-12-26:** Azure OpenAI and its endpoint field were removed (#146); the Azure parts below are history.
+
 **Goal:** A Test button in the provider dialog that sends one short chat request with the typed key, model and endpoint and says in plain words whether it works. Also fixes the Anthropic, Gemini and Azure requests that the test would otherwise show failing.
 
 **Architecture:** The test goes through `AIClient.makeRequest`, the code path summaries and translation use, with the key passed in instead of read from storage. A pure `ChatRequestBody` builds each provider's request format. A pure classifier turns the result into an outcome the UI maps to a string. New code goes in new files; `SettingsScreen.kt` and `SettingsViewModel.kt` get only the wiring.

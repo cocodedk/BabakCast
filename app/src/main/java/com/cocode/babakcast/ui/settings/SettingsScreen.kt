@@ -130,7 +130,7 @@ fun SettingsScreen(
         val selectedProvider = uiState.selectedProvider!!
         val testState by testViewModel.state.collectAsState()
         val testInputs = ProviderTestInputs(
-            selectedProvider.id, uiState.editingApiKey, uiState.editingModel, uiState.editingApiUrl
+            selectedProvider.id, uiState.editingApiKey, uiState.editingModel
         )
         // A result belongs to this dialog; closing it cancels the test and forgets the result.
         DisposableEffect(selectedProvider.id) { onDispose { testViewModel.reset() } }
@@ -140,17 +140,14 @@ fun SettingsScreen(
             modelsLoading = uiState.modelsLoading,
             modelsError = uiState.modelsError,
             apiKey = uiState.editingApiKey,
-            apiUrl = uiState.editingApiUrl,
             selectedModel = uiState.editingModel,
             showModelDropdown = uiState.showModelDropdown,
             onApiKeyChange = viewModel::updateEditingApiKey,
-            onApiUrlChange = viewModel::updateEditingApiUrl,
             onModelChange = viewModel::updateEditingModel,
             onModelDropdownVisibleChange = viewModel::setModelDropdownVisible,
             onSave = viewModel::saveProviderConfig,
             onDelete = { viewModel.deleteProviderApiKey(selectedProvider.id) },
             onDismiss = viewModel::dismissProviderDialog,
-            showUrlField = selectedProvider.id == "azure-openai",
             hasExistingKey = uiState.editingApiKey.isNotBlank(),
             testRow = { ProviderTestRow(testState, testInputs) { testViewModel.test(selectedProvider, testInputs) } }
         )
@@ -165,17 +162,14 @@ private fun ProviderConfigDialog(
     modelsLoading: Boolean,
     modelsError: String?,
     apiKey: String,
-    apiUrl: String,
     selectedModel: String,
     showModelDropdown: Boolean,
     onApiKeyChange: (String) -> Unit,
-    onApiUrlChange: (String) -> Unit,
     onModelChange: (String) -> Unit,
     onModelDropdownVisibleChange: (Boolean) -> Unit,
     onSave: () -> Unit,
     onDelete: () -> Unit,
     onDismiss: () -> Unit,
-    showUrlField: Boolean,
     hasExistingKey: Boolean,
     testRow: @Composable () -> Unit
 ) {
@@ -254,46 +248,6 @@ private fun ProviderConfigDialog(
                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                     )
-                }
-
-                if (showUrlField) {
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.settings_api_endpoint),
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Medium
-                            ),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        OutlinedTextField(
-                            value = apiUrl,
-                            onValueChange = onApiUrlChange,
-                            placeholder = { 
-                                Text(
-                                    "https://YOUR_RESOURCE.openai.azure.com/...",
-                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp)
-                                ) 
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                            singleLine = false,
-                            maxLines = 2,
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = BabakCastColors.PrimaryAccent,
-                                unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-                                cursorColor = BabakCastColors.PrimaryAccent
-                            ),
-                            textStyle = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                            shape = MaterialTheme.shapes.small
-                        )
-                        Text(
-                            text = stringResource(R.string.settings_azure_hint),
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
-                        )
-                    }
                 }
 
                 testRow()

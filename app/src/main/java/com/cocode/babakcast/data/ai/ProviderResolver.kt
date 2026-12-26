@@ -28,12 +28,14 @@ class ProviderResolver @Inject constructor(
     }
 
     companion object {
+        /** A default the app no longer lists (Azure was removed) is skipped even if its key is still saved. */
         fun pickProviderId(
             defaultProviderId: String?,
             hasApiKey: (String) -> Boolean,
             allProviderIds: List<String>
         ): String? = when {
-            defaultProviderId != null && hasApiKey(defaultProviderId) -> defaultProviderId
+            defaultProviderId != null && defaultProviderId in allProviderIds && hasApiKey(defaultProviderId) ->
+                defaultProviderId
             else -> allProviderIds.firstOrNull(hasApiKey)
         }
     }

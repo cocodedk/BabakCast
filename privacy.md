@@ -17,7 +17,6 @@ When you use the **summarize** or translate features, BabakCast sends the text y
 
 You choose the provider. BabakCast lists the following in Settings and sends your content only to the one you select.
 - **OpenAI** — `api.openai.com`
-- **Azure OpenAI** (Microsoft) — the endpoint address you enter in Settings (usually `*.openai.azure.com`)
 - **Anthropic** — `api.anthropic.com`
 - **Google Gemini** — `generativelanguage.googleapis.com`
 - **OpenRouter** — `openrouter.ai`
@@ -25,7 +24,6 @@ You choose the provider. BabakCast lists the following in Settings and sends you
 These providers are independent data controllers. Their handling of your content is governed by their own policies:
 [Anthropic](https://www.anthropic.com/legal/privacy),
 [OpenAI](https://openai.com/policies/privacy-policy),
-[Microsoft (Azure)](https://privacy.microsoft.com/privacystatement),
 [Google](https://policies.google.com/privacy), and
 [OpenRouter](https://openrouter.ai/privacy).
 Please review the policy of the provider you use before sending sensitive content.

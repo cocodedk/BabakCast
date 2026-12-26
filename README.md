@@ -18,7 +18,7 @@ An Android app that downloads videos from YouTube, X (Twitter), Instagram and Li
 ### Requirements
 
 - Android 7.0 (API 24) or higher.
-- For summaries and translations: an API key from an AI provider: OpenAI, OpenRouter, Azure OpenAI, Anthropic or Google Gemini.
+- For summaries and translations: an API key from an AI provider: OpenAI, OpenRouter, Anthropic or Google Gemini.
 
 ---
 
@@ -40,7 +40,7 @@ An Android app that downloads videos from YouTube, X (Twitter), Instagram and Li
 - **Audio download**: extract the audio (MP3) from YouTube, X or Instagram videos. *Download Audio* gives you one file. *Download and split audio* splits it at the size you choose (16 MB by default) and tags each part "Part n of N", so recipients can tell the order even when a messaging app shows the parts in a different one.
 - **Optional segment cut**: turn on *Cut a segment* and fill in where the clip starts and ends in the hours, min and sec boxes, accurate to a tenth of a second. Only that stretch is downloaded, so a ten-second clip costs about a megabyte instead of the whole video. This works on every source, and on audio downloads too. With the toggle off, the whole video is kept.
 - **Transcript summary**: for a YouTube video, BabakCast gets the captions and asks your AI model for a bullet-point summary. Choose Short, Medium or Long on the Home screen.
-- **Bring your own AI**: add your own API key and model under **Settings > AI Providers**: OpenAI, OpenRouter, Azure OpenAI, Anthropic or Google Gemini. *Test connection* checks the key, model and endpoint before you save.
+- **Bring your own AI**: add your own API key and model under **Settings > AI Providers**: OpenAI, OpenRouter, Anthropic or Google Gemini. *Test connection* checks the key and model before you save.
 - **No developer backend**: downloading, splitting and cutting run on your phone. Summaries and translations send text to the AI provider you set up. There are no accounts, no analytics and no tracking.
 - **Encrypted API keys**: stored on your phone with Android's EncryptedSharedPreferences.
 - **Optional Persian translation**: turn on *Translate to Persian* on the Home screen and BabakCast adds an AI-generated Persian translation below the original in the text you copy or share: tweet text, summaries, and the text that goes with videos, audio and X media. A copied summary and shares from the Downloads tab are not translated. Slow providers get up to 3 minutes. While it runs, *Use original text* skips the translation and shares the original, but if the provider has not answered yet, sharing can wait until that request ends.
@@ -80,7 +80,6 @@ An Android app that downloads videos from YouTube, X (Twitter), Instagram and Li
 |----------|---------------|------------------------|
 | OpenAI | API key + model (e.g. gpt-4o-mini) | Works |
 | OpenRouter | API key + model (e.g. openai/gpt-4o) | Works |
-| Azure OpenAI | API key + endpoint URL + model | New: check it with *Test connection* |
 | Anthropic | API key + model | New: check it with *Test connection* |
 | Google Gemini | API key + model | New: check it with *Test connection* |
 

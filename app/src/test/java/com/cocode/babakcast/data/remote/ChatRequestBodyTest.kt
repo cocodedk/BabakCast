@@ -58,7 +58,7 @@ class ChatRequestBodyTest {
     @Test
     fun anthropic_sendsVersionHeader() {
         assertEquals(mapOf("anthropic-version" to "2023-06-01"), ChatRequestBody.extraHeaders(provider("anthropic")))
-        listOf("openai", "openrouter", "azure-openai", "google-gemini").forEach {
+        listOf("openai", "openrouter", "google-gemini").forEach {
             assertEquals(it, emptyMap<String, String>(), ChatRequestBody.extraHeaders(provider(it)))
         }
     }

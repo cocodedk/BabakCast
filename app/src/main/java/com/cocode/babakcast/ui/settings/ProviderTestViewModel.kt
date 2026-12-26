@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** The values a provider test sends, as typed in the dialog. */
-data class ProviderTestInputs(val providerId: String, val apiKey: String, val model: String, val endpoint: String)
+data class ProviderTestInputs(val providerId: String, val apiKey: String, val model: String)
 
 data class ProviderTestState(
     val inputs: ProviderTestInputs? = null,
@@ -42,7 +42,7 @@ class ProviderTestViewModel @Inject constructor(
         if (_state.value.running) return
         _state.value = ProviderTestState(inputs = inputs, running = true)
         job = viewModelScope.launch {
-            val target = ProviderRepository.withOverrides(provider, inputs.model, inputs.endpoint)
+            val target = ProviderRepository.withModel(provider, inputs.model)
             val outcome = checker.check(target, inputs.apiKey)
             _state.value = ProviderTestState(inputs = inputs, running = false, outcome = outcome)
         }

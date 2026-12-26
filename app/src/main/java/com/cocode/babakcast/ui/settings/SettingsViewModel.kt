@@ -103,8 +103,6 @@ class SettingsViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(
             selectedProvider = provider,
             editingApiKey = currentApiKey,
-            editingApiUrl = providerRepository.getProviderWithSelectedModel(provider.id)?.api_base_url
-                ?: provider.api_base_url,
             editingModel = selectedModel,
             showModelDropdown = false,
             showProviderDialog = true,
@@ -148,7 +146,6 @@ class SettingsViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(
             selectedProvider = null,
             editingApiKey = "",
-            editingApiUrl = "",
             editingModel = "",
             showModelDropdown = false,
             showProviderDialog = false
@@ -157,10 +154,6 @@ class SettingsViewModel @Inject constructor(
 
     fun updateEditingApiKey(apiKey: String) {
         _uiState.value = _uiState.value.copy(editingApiKey = apiKey)
-    }
-
-    fun updateEditingApiUrl(apiUrl: String) {
-        _uiState.value = _uiState.value.copy(editingApiUrl = apiUrl)
     }
 
     fun updateEditingModel(model: String) {
@@ -175,7 +168,6 @@ class SettingsViewModel @Inject constructor(
         val provider = _uiState.value.selectedProvider ?: return
         val apiKey = _uiState.value.editingApiKey.trim()
         val model = _uiState.value.editingModel.trim()
-        val endpoint = _uiState.value.editingApiUrl.trim()
 
         viewModelScope.launch {
             // Save API key
@@ -197,10 +189,6 @@ class SettingsViewModel @Inject constructor(
             val modelOverride = ProviderSaveRules.override(model, provider.model)
             if (modelOverride != null) providerRepository.saveSelectedModel(provider.id, modelOverride)
             else providerRepository.deleteSelectedModel(provider.id)
-            // Only Azure shows the endpoint field; for the others it stays the default.
-            val endpointOverride = ProviderSaveRules.override(endpoint, provider.api_base_url)
-            if (endpointOverride != null) providerRepository.saveEndpoint(provider.id, endpointOverride)
-            else providerRepository.deleteEndpoint(provider.id)
 
             refreshProviderStates()
             dismissProviderDialog()
@@ -211,7 +199,6 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             secureStorage.deleteApiKey(providerId)
             providerRepository.deleteSelectedModel(providerId)
-            providerRepository.deleteEndpoint(providerId)
             val currentDefault = settingsRepository.settings.first().defaultProviderId
             if (currentDefault == providerId) {
                 val fallback = providerRepository.providers.value.firstOrNull {

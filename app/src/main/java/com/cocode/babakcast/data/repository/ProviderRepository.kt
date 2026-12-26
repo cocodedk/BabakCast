@@ -79,7 +79,6 @@ class ProviderRepository @Inject constructor(
         }
         secureStorage.deleteApiKey(providerId)
         deleteSelectedModel(providerId)
-        deleteEndpoint(providerId)
         loadProviders()
     }
 
@@ -123,36 +122,24 @@ class ProviderRepository @Inject constructor(
             .apply()
     }
 
-    /** Saves the endpoint the user typed (Azure: their resource and deployment URL). */
-    fun saveEndpoint(providerId: String, url: String) {
-        modelPrefs.edit().putString("$ENDPOINT_KEY_PREFIX$providerId", url).apply()
-    }
-
-    fun deleteEndpoint(providerId: String) {
-        modelPrefs.edit().remove("$ENDPOINT_KEY_PREFIX$providerId").apply()
-    }
-
-    /** The provider with the user's saved model and endpoint applied. */
+    /** The provider with the user's saved model applied. */
     fun getProviderWithSelectedModel(providerId: String): Provider? {
         val provider = getProvider(providerId) ?: return null
-        return withOverrides(provider, getSelectedModel(providerId), modelPrefs.getString("$ENDPOINT_KEY_PREFIX$providerId", null))
+        return withModel(provider, getSelectedModel(providerId))
     }
 
     /**
      * Fetch list of model IDs for a provider. Dispatches to the provider-specific API.
-     * For azure-openai returns empty (use static available_models). Others require API key for fetch.
+     * For a custom provider returns empty (use its available_models).
      */
     suspend fun fetchModelsForProvider(providerId: String, apiKey: String?): Result<List<String>> =
         modelFetcher.fetchModelsForProvider(providerId, apiKey)
 
     companion object {
         private const val MODEL_KEY_PREFIX = "model_"
-        private const val ENDPOINT_KEY_PREFIX = "url_"
 
-        /** [provider] with [model] and [endpoint] in place of its defaults; blank or null keeps a default. */
-        fun withOverrides(provider: Provider, model: String?, endpoint: String?): Provider = provider.copy(
-            model = model?.trim()?.ifBlank { null } ?: provider.model,
-            api_base_url = endpoint?.trim()?.ifBlank { null } ?: provider.api_base_url
-        )
+        /** [provider] with [model] in place of its default; blank keeps the default. */
+        fun withModel(provider: Provider, model: String): Provider =
+            provider.copy(model = model.trim().ifBlank { provider.model })
     }
 }

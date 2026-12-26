@@ -35,37 +35,6 @@ internal object PredefinedProviders {
             )
         ),
         Provider(
-            id = "azure-openai",
-            display_name = "Azure OpenAI",
-            api_base_url = "https://YOUR_RESOURCE.openai.azure.com/openai/deployments/YOUR_DEPLOYMENT/chat/completions?api-version=2024-02-15-preview",
-            auth = AuthConfig(
-                type = "api_key",
-                header = "api-key",
-                prefix = ""
-            ),
-            model = "gpt-4",
-            available_models = listOf(
-                "gpt-4o",
-                "gpt-4o-mini",
-                "gpt-4-turbo",
-                "gpt-4",
-                "gpt-35-turbo"
-            ),
-            request = RequestConfig(
-                type = "chat",
-                messages_path = "messages",
-                temperature_path = "temperature",
-                max_tokens_path = "max_tokens"
-            ),
-            response = ResponseConfig(
-                content_path = "choices[0].message.content"
-            ),
-            limits = LimitConfig(
-                max_context_tokens = 128000,
-                max_output_tokens = 16384
-            )
-        ),
-        Provider(
             id = "anthropic",
             display_name = "Anthropic",
             api_base_url = "https://api.anthropic.com/v1/messages",

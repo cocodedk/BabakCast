@@ -26,7 +26,7 @@ internal class AiModelFetcher(
         "anthropic" -> fetchAnthropicModels(apiKey)
         "google-gemini" -> fetchGeminiModels(apiKey)
         "openrouter" -> fetchOpenRouterModels(apiKey)
-        else -> Result.success(emptyList()) // Azure and custom: use static list
+        else -> Result.success(emptyList()) // Custom: use static list
     }
 
     /** GET https://api.openai.com/v1/models — requires Bearer API key */
