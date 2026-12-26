@@ -35,12 +35,11 @@ class MediaRequestBuilderTest {
     }
 
     @Test
-    fun infoRequestXUsesSyndicationApi() {
+    fun infoRequestXLetsYtDlpPickTheApi() {
         val request = MediaRepository.buildInfoRequest(
             "https://x.com/user/status/123", Platform.X
         )
-        assertTrue(request.hasOption("--extractor-args"))
-        assertEquals("twitter:api=syndication", request.getOption("--extractor-args"))
+        assertFalse(request.hasOption("--extractor-args"))
     }
 
     @Test
@@ -105,12 +104,11 @@ class MediaRequestBuilderTest {
     }
 
     @Test
-    fun downloadRequestXUsesSyndicationApi() {
+    fun downloadRequestXLetsYtDlpPickTheApi() {
         val request = MediaRepository.buildDownloadRequest(
             "https://x.com/user/status/123", Platform.X, "/tmp/out.mp4"
         )
-        assertTrue(request.hasOption("--extractor-args"))
-        assertEquals("twitter:api=syndication", request.getOption("--extractor-args"))
+        assertFalse(request.hasOption("--extractor-args"))
     }
 
     @Test

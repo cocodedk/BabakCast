@@ -26,4 +26,9 @@ class AudioShareNameTest {
         assertEquals("My Episode", DownloadFileParser.extractGroupKey(base))
         assertEquals(3, DownloadFileParser.extractPartNumber(base))
     }
+
+    @Test fun longTitle_neverEndsOnHalfAnEmoji() {
+        val title = "a".repeat(79) + "👇 tail"
+        assertEquals("a".repeat(79) + ".mp3", AudioShareName.build(title, 1, 1, "mp3"))
+    }
 }

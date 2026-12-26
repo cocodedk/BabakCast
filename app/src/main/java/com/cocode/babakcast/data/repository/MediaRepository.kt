@@ -5,7 +5,7 @@ import android.util.Log
 import com.cocode.babakcast.data.model.TweetDownloadResult
 import com.cocode.babakcast.data.model.VideoInfo
 import com.cocode.babakcast.data.model.TweetMedia
-import com.cocode.babakcast.data.remote.XSyndicationClient
+import com.cocode.babakcast.data.remote.FxTwitterClient
 import com.cocode.babakcast.domain.video.TrimRange
 import com.cocode.babakcast.domain.video.VideoSplitter
 import com.cocode.babakcast.util.Platform
@@ -34,7 +34,7 @@ import javax.inject.Singleton
 @Singleton
 class MediaRepository @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val xSyndicationClient: XSyndicationClient,
+    private val fxTwitterClient: FxTwitterClient,
     private val okHttpClient: OkHttpClient
 ) {
     private val tag = "MediaRepository"
@@ -155,7 +155,7 @@ class MediaRepository @Inject constructor(
             val title = metadata?.title?.trim().orEmpty()
             val chapters = metadata?.chapters.orEmpty()
 
-            val safeTitle = sanitizeFileBaseName(title)
+            val safeTitle = FileBaseName.from(title)
             val baseName = if (safeTitle.isNotBlank()) "${safeTitle}_$mediaId" else mediaId
             val outputFile = downloadTarget(baseName, section)
 
@@ -241,12 +241,12 @@ class MediaRepository @Inject constructor(
     suspend fun fetchTweetText(url: String): Result<String> = withContext(Dispatchers.IO) {
         val tweetId = guardTweetTextFetch(url)
             ?: return@withContext Result.failure(IllegalArgumentException("No tweet ID found in URL"))
-        xSyndicationClient.fetchTweetMedia(tweetId).map { it.text }
+        fxTwitterClient.fetchTweetMedia(tweetId).map { it.text }
     }
 
     /**
      * Download all media (photos + videos + GIFs) from an X/Twitter tweet.
-     * Uses the syndication API to discover media, then downloads images directly
+     * Uses the fxtwitter API to discover media, then downloads images directly
      * and videos via yt-dlp.
      */
     suspend fun downloadAllXMedia(
@@ -260,7 +260,7 @@ class MediaRepository @Inject constructor(
             Log.d(tag, "downloadAllXMedia: fetching media details for tweet $tweetId")
             onProgress(0.05f)
 
-            val mediaResult = xSyndicationClient.fetchTweetMedia(tweetId).getOrElse { e ->
+            val mediaResult = fxTwitterClient.fetchTweetMedia(tweetId).getOrElse { e ->
                 return@withContext Result.failure(e)
             }
 
@@ -298,7 +298,7 @@ class MediaRepository @Inject constructor(
                 )
             }
 
-            // Download videos/GIFs: use the direct MP4 URL from the syndication API when available,
+            // Download videos/GIFs: use the direct MP4 URL from the fxtwitter API when available,
             // fall back to yt-dlp for videos whose URL could not be extracted (e.g. HLS-only).
             val videoFiles = mutableListOf<File>()
             for ((index, videoMedia) in videos.withIndex()) {
@@ -393,15 +393,6 @@ class MediaRepository @Inject constructor(
             Log.e(tag, "Transcript extraction failed", e)
             Result.failure(e)
         }
-    }
-
-    private fun sanitizeFileBaseName(title: String): String {
-        if (title.isBlank()) return ""
-        return title
-            .replace(Regex("[\\\\/:*?\"<>|]"), " ")
-            .replace(Regex("\\s+"), " ")
-            .trim()
-            .take(80)
     }
 
 

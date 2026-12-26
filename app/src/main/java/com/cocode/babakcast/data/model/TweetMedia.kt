@@ -1,7 +1,7 @@
 package com.cocode.babakcast.data.model
 
 /**
- * Models for X/Twitter tweet media returned by the syndication API.
+ * Models for X/Twitter tweet media returned by the fxtwitter API.
  */
 data class TweetMediaResult(
     val text: String,
